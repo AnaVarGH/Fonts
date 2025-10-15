@@ -1,0 +1,52 @@
+Package: Fonts
+Title: An Amazing Shiny App
+Version: 1.0.0
+Authors@R: 
+    person(given = "firstname",
+           family = "lastname",
+           role = c("aut", "cre"),
+           email = "your@email.com")
+Description: What the package does (one paragraph).
+License: What license is it under?
+Imports:
+    bs4Dash,
+    config,
+    dplyr,
+    DT,
+    forcats,
+    golem,
+    glue,
+    gt,
+    htmltools,
+    htmlwidgets,
+    knitr,
+    jsonlite,
+    rmarkdown,
+    kableExtra,
+    leaflet,
+    leaflet.extras,
+    lubridate,
+    openxlsx,
+    pkgload,
+    stringr,
+    shiny,
+    shinyWidgets,
+    readr,
+    tidyr,
+    janitor,
+    sf
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.2
+Depends: 
+    R (>= 4.1.0)
+Collate: 
+    'app_config.R'
+    'app_server.R'
+    'app_ui.R'
+    'run_app.R'
+    'mod_fonts_maps.R'
+    'mod_fonts_tabs.R'
+    'mod_header.R'
+URL: https://github.com/bruigtp/Fonts
+BugReports: https://github.com/bruigtp/Fonts/issues

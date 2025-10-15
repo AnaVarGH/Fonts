@@ -1,0 +1,64 @@
+---
+output: 
+  pdf_document:
+    latex_engine: xelatex
+header-includes: |
+  % gt packages
+  \usepackage{booktabs}
+  \usepackage{caption}
+  \usepackage{longtable}
+  \usepackage{xcolor}
+  \usepackage{"tabu"}
+  \pagenumbering{gobble}
+  \AtBeginDocument{\let\maketitle\relax}
+params:
+  gt_tab: NA
+  points: NA
+  sub: NA
+  incid: NA
+  no_apt: NA
+---
+
+```{r include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+options(gt.html_tag_check = FALSE)
+
+library(dplyr)
+library(stringr)
+library(knitr)
+library(kableExtra)
+
+title_latex <- paste0(
+  "\\begin{center}\n",
+  "\\Huge \\textbf{", params$points[["installation_name"]], "} \\\\ \n",
+  "\\Large \\textbf{", params$points[["quality_text"]], "} \\\\ \n\n",
+  "\\normalsize Data de l'últim mostreig realitzat: \\texttt{", params$sub, "} \n",
+  "\\end{center}\n"
+)
+```
+
+`r title_latex`
+
+
+```{r}
+params$gt_tab |> 
+  dplyr::mutate(
+    Resultat = case_when(
+      Paràmetre %in% params$no_apt ~ paste0(Resultat, "**"),
+      Paràmetre %in% params$incid ~ paste0(Resultat, "*"),
+      .default = Resultat
+    )
+  ) |>
+  kable("latex", booktabs = TRUE, escape = FALSE, longtable = TRUE) |>
+  kable_styling(
+    latex_options = c("repeat_header"),
+    position = "center",
+    font_size = 10
+  ) |>
+  row_spec(0, bold = TRUE)
+```
+
+\begin{itemize}
+  \item[*] Superació del valor paramètric de no aptitud segons la normativa aplicable.
+  \item[**] Superació del valor paramètric segons la normativa aplicable.
+\end{itemize}

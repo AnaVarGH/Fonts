@@ -1,0 +1,143 @@
+/* Headers de las tablas */
+.card-primary:not(.card-outline)>.card-header, .card-primary:not(.card-outline)>.card-header a {
+    color: #000;
+    background: #F6F6F6;
+}
+
+/* Títulos cajas */
+.card-title {
+  font-size: 20px !important;
+  font-weight:600 !important;
+}
+
+/* Borders de checkbox */
+.btn-light {
+  border-color: #000 !important;
+}
+
+/* Íconos */
+.mt-2, .my-2{
+  margin-left: -0.5rem !important;
+}
+
+/* Sidebar content */
+.sidebar{
+  font-size:14px !important;
+  font-family: 'Roboto Slab', sans-serif !important;
+  font-weight: 150;
+}
+
+/* Checkbox */
+.control-label {
+    font-family: 'Roboto Slab', sans-serif !important;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+}
+
+.form-group {
+    font-family: 'Roboto Slab', sans-serif !important;
+    padding-top: 0.5rem !important;
+    border-top: 1px solid #000 !important;
+}
+
+.radio-inline {
+    font-family: 'Roboto Slab', sans-serif !important;
+    padding-top: 0.5rem !important;
+    font-weight: 400 !important;
+    font-size: 14px !important;
+}
+
+.pretty .state label {
+    font-family: 'Roboto Slab', sans-serif !important;
+    font-weight: 100 !important;
+    font-size: 16px !important;
+    position: sticky !important;
+}
+
+.bootstrap-select .dropdown-toggle .filter-option-inner-inner {
+    font-family: 'Roboto Slab', sans-serif !important;
+    font-weight: 100 !important;
+    font-size: 14px !important;
+}
+
+/* Hide logo when sidebar is collapsed */
+.sidebar-collapse #sidebar-logo-container {
+  display: none;
+}
+
+/* Date range hiding behind the previous row */
+.datepicker {
+  z-index: 9999 !important;
+
+}
+
+/* Collapse button */
+.btn-primary {
+    color: #000 !important;
+    border-color: #000 !important;
+}
+
+/* Colour cluster */
+.neutral-cluster {
+      background-color: #e9e9e9 !important;
+      border: 2px solid #c3c3c3 !important;
+      color: #000 !important;
+      border-radius: 50% !important;
+      width: 40px !important;
+      height: 40px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-weight: bold !important;
+}
+
+@charset "UTF-8";
+
+/* Shiny App */
+:root {
+    font-size: 18px;
+    /* colors */
+    --bs-blue: #0d6efd;
+    --bs-indigo: #6610f2;
+    --bs-purple: #6f42c1;
+    --bs-pink: #d63384;
+    --bs-red: #dc3545;
+    --bs-orange: #fd7e14;
+    --bs-yellow: #ffc107;
+    --bs-green: #198754;
+    --bs-teal: #20c997;
+    --bs-cyan: #0dcaf0;
+    --bs-black: #000;
+    --bs-white: #fff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Roboto Slab', sans-serif;
+}
+
+.p,
+p {
+    font-family: 'Roboto Slab', sans-serif;
+    line-height: 1.25rem;
+}
+
+h6,
+.h6 {
+    font-size: 0.75rem;
+    letter-spacing: .125rem;
+    opacity: .6;
+}
+
+h1,
+.h1 {
+    font-weight: 300;
+}
+
+.content-wrapper {
+    background-color: #fff;
+}

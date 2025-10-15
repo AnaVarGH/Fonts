@@ -1,0 +1,1244 @@
+<div class="container-fluid" id="metodologia">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">
+						<div id="publiques-map_title" class="shiny-text-output shiny-bound-output" aria-live="polite">
+							Fonts naturals, fonts de la Ciutat i aigua per al consum</div>
+					</h3>
+				</div>
+				<div class="card-body">
+					<div class="col-md-12" style="padding: 0 20px;">
+						<br>
+						<h1>Fonts d'aigua de Barcelona (FAB)</h1>
+						<br>
+						<h3>Metodologia</h3>
+						<hr>
+
+						<h3 id="list-item-1">1. Indicadors climàtics</h3>
+						<p>S'ha utilitzat el model UrbClim per a generar dades climàtiques diàries a
+							una resolució espaial de 100 metres (aproximadament una illa de
+							l'Eixample). UrbClim és un model testat amb gran detall, i els estudis
+							demostren que el seu ús presenta clars avantatges envers a models
+							climàtics regionals [García-Díez et. al 2016].</p>
+						<p>UrbClim va ser dissenyat per a simular la temperatura i l'estrès tèrmic
+							urbans minimitzant la potència de càlcul requerida. Combina informació
+							sobre l'estructura urbana, com la vegetació o el segellat i tipologia
+							del sòl, mitjançant una modelització física simplificada però rellevant
+							a l'escala urbana, generant dades climàtiques locals a molt alta
+							resolució.</p>
+						<p>Les simulacions emprades utilitzen dades de contorn de la reanàlisi
+							climàtica ERA5 de l'ECMWF, així com una descripció millorada del tipus
+							del sòl desenvolupada en el marc d'un doctorat industrial entre la
+							Universitat de Barcelona i l'Institut Cartogràfic i Geològic de
+							Catalunya (DI-2015-038) [Gilabert et al. 2016]. Les simulacions amb ERA5
+							presenten biaixos inferiors a 0.1ºC. El reanàlisi ERA5 té una resolució
+							de ~31km, i gràcies a això el model pot resoldre amb més detall els
+							vents de Barcelona i la brisa marina respecte a altres reanàlisis
+							[García-Díez et. al 2016].</p>
+						<p>En el context actual d'escalfament global, i en un escenari sense
+							adaptació, s'espera que augmentin els riscos per a la salut relacionats
+							amb la calor. Els models climàtics globals proporcionen estimacions
+							quantitatives de com serà el clima del futur, i en particular, de com
+							augmentarà la freqüència, la intensitat i la persistència de les ones de
+							calor.</p>
+						<p>En el servei, s'usen dos escenaris d'emissions de gasos d'efecte
+							hivernacle: RCP4.5, que s'aproxima a l'acord de París, i RCP8.5, en què
+							no hi ha reducció d'emissions, projectats en el futur utilitzant el
+							mètode de downscaling estadístic anomenat quantile perturbation method
+							[Willems P., and M. Vrac, 2011]. Les projeccions han estat promitjades
+							utilitzant un ampli conjunt de models climàtics de la iniciativa CMIP5 i
+							EURO-CORDEX. En total s'han utilitzat dades provinents de 30 models de
+							CMIP5 i més de 20 models de EURO-CORDEX. Més detalls sobre la
+							metodología es poden trobar al informe del projecte D5.2 que es pot
+							trobar a la pàgina web del projecte, i a la literatura a
+							[Hosseinzadehtalaei et al. 2017, Hosseinzadehtalaei et al. 2018]</p>
+						<p>El servei ofereix valors actuals i futurs de les següents variables
+							climàtiques (descarregar pdf aquí).</p>
+						<br>
+						<h3 id="list-item-2">2. Associació entre calor i mortalitat</h3>
+						<dl style="margin-left: 15px;">
+							<dt>2.1 OBJECTIU</dt>
+							<dd>Representar mapes que examinen els patrons geogràfics de
+								l'associació entre temperatura i mortalitat per als 73 barris de la
+								ciutat de Barcelona per al període 1987-2016 durant els mesos
+								d'estiu (de juny a setembre).</dd>
+						</dl>
+						<dl style="margin-left: 15px;">
+							<dt>2.2 MÈTODES</dt>
+						</dl>
+						<dl style="margin-left: 30px;">
+							<dt style="font-weight: 400;">2.2.1 UNITAT GEOGRÀFICA</dt>
+							<dd>La unitat geogràfica utilitzada en aquest web ha estat el barri.
+								Aquesta delimitació està basada en el Projecte La Barcelona del
+								Barris que es va iniciar l'any 2004. S'han considerat els 73 barris
+								de la ciutat de Barcelona. Aquesta divisió és més petita que la
+								divisió territorial en districtes municipals (10) i més gran que la
+								divisió en Àrees Estadístiques Bàsiques (233) i seccions censals
+								(1068), totes les xifres per a l'any 2004
+								(http://www.bcn.cat/estadistica/catala/dades/inf/terri/div/divterrinou2014.pdf).
+								Aquesta unitat geogràfica s'ha anat modificant al llarg dels anys,
+								encara que en aquest estudi s'ha considerat estàtica en el temps,
+								fent ús de la delimitació aprovada 22 de desembre de 2006 en el
+								Plenari del Consell Municipal, la qual va ser dissenyada entre
+								d'altres per tenir poblacions compreses entre 5000 i 50000 habitants
+								(amb alguna excepció) i extensions territorials similars. En la
+								taula 1 es mostra la descripció dels 73 barris.</dd>
+						</dl>
+						<dl style="margin-left: 30px;">
+							<dt style="font-weight: 400;">2.2.2 FONTS DE DADES<br>
+								<small style="font-weight: 600; letter-spacing: 2px;">DADES DE
+									MORTALITAT</small>
+							</dt>
+							<dd>Les dades de mortalitat s'han obtingut del registre de mortalitat de
+								la ciutat de Barcelona. Aquestes corresponen a totes les defuncions
+								ocorregudes a la ciutat de Barcelona entre els residents de la
+								ciutat en el període 1987-2016. El barri s'ha obtingut a partir de
+								la direcció de residència de la persona difunta. A conseqüència dels
+								problemes de geocodificació del lloc de residència d'alguns difunts
+								no s'ha pogut assignar coordenades o barri a un 3,88% de les
+								defuncions.</dd>
+							<dd>Les defuncions han estat estratificades per sexe (homes i dones), en
+								dos grups d'edat (0-64 anys, 65 anys o més anys) i, com a mesura de
+								posició socioeconòmica, el nivell d'educació (educació primària o
+								menys, educació secundària o més). En els anàlisis on es considera
+								el nivell d'educació el període d'estudi és el 1992-2016 (ja que el
+								1992 és el primer any en el que es registra el nivell d'estudis) i
+								només es consideren les persones amb 25 anys o més perquè s'estima
+								que a partir d'aquesta edat les persones ja poden haver arribat al
+								nivell d'estudis més alt.</dd>
+							<dt><small style="font-weight: 600; letter-spacing: 2px;">DADES
+									CLIMÀTIQUES</small></dt>
+							<dd>Les dades climàtiques provenen del model UrbClim explicat en
+								l'apartat anterior. Hem considerat, com a variable d'exposició, la
+								temperatura màxima diària (en ºC) durant el període d'estudi en
+								cadascun dels barris de la ciutat de Barcelona. A partir del model
+								UrbClim es disposava d'informació de les temperatures màximes
+								diàries a una resolució de 100x100 metres per tota Barcelona. Així,
+								per calcular les temperatures màximes diàries de cada barri s'ha
+								aprofitat aquesta informació i s'han calculat mitjanes ponderades de
+								les temperatures màximes tenint en compte la distribució geogràfica
+								de les persones que viuen a cada barri segons el padró d'habitants
+								de cada any. Hem escollit la temperatura màxima per a l'estudi ja
+								que aquest indicador és l'usat per determinar els llindars d'alerta
+								en el "Pla d'actuació per prevenir els efectes de les onades de
+								calor sobre la salut" (POCS).</dd>
+						</dl>
+						<dl style="margin-left: 30px;">
+							<dt style="font-weight: 400;">2.2.3 ANÀLISI ESTADÍSTIC</dt>
+							<dd>Per a l'estimació dels riscos relatius (RR) de mortalitat associats
+								amb les temperatures altes en cada barri s'ha fet ús d'un disseny de
+								casos creuats ("case-crossover" en anglès) estratificat per temps,
+								usat habitualment per estudiar els efectes en salut d'exposicions a
+								curt termini. La temperatura en dia i barri de la defunció, el dia
+								cas, es compara amb les temperatures en el mateix dia de la setmana
+								i barri del mateix mes, per així controlar l'efecte del dia de la
+								setmana i evitar certs biaixos [Janes et al. 2005]. El disseny de
+								casos creuats controla naturalment per factors de confusió
+								potencials que són invariats o varien molt lentament al llarg del
+								temps com, per exemple, ètnia, nivell socioeconòmic, tabaquisme,
+								atenció sanitària o obesitat [Bennett et al. 2014].</dd>
+							<dd>La relació entre temperatures i mortalitat s'ha descrit de diverses
+								maneres. Molts estudis la defineixen com no lineal amb forma d'"U",
+								"V" o "J". Per a les temperatures més càlides també és parla de la
+								"temperatura de dispar", la temperatura a partir de la qual es
+								considera que existeix una onada de calor [Diaz-Jimenez et al.
+								2015]. En el nostres cas, identifiquem els dies més càlids definint
+								com a temperatures elevades les temperatures màximes per sobre dels
+								28.63ºC. Aquest llindar de temperatura és el resultat d'un model de
+								Leroux per a tota la ciutat de Barcelona calculant el node que
+								defineix una associació entre temperatura (mitjana de les
+								temperatures màximes del corresponent dia i dels dos següents) i
+								mortalitat amb risc de referència constant per sota i líneal per
+								sobre d'aquest node. De la mateixa manera, per als barris definim
+								una relació líneal entre temperatura i mortalitat per a les
+								temperatures elevades i per a les no elevades un risc de referència
+								constant. A més, com l'efecte de la temperatura es prolonga al llarg
+								del temps, s'han considerat les temperatures del mateix dia de la
+								mort i dels 8 dies anteriors. Aquests efectes amb retard els hem
+								modelitzat amb un natural spline amb dos nodes igualment espaiats en
+								l’escala logarítmica, així tenim la flexibilitat necessària per a
+								modelitzar aquest tipus d'efectes.</dd>
+							<dd>El problema d'aquest tipus d'anàlisis amb àrees petites com els
+								barris és que les estimacions en les regions més petites poden donar
+								estimacions del risc extremes amb gran variabilitat, creant un
+								patrons espacials que en principi no tindrien justificació
+								epidemiològica. Per això, per estimar RR a cada barri suavitzats hem
+								fet servir el model espacial Bayesià proposat per Besag, York i
+								Molliè (BYM) [Besag, York, & Mollié 1991]. Aquest model té en compte
+								dues components. La primera, la heterogènia, dona la possibilitat de
+								que els riscos entre barri siguin diferents, considerant la
+								informació de cadascuna de les regions per separat i la segona
+								component, l'espacial, precisament té en compte la possible
+								dependència espacial relacionant el risc de cada barri amb els
+								riscos dels barris veïns. Cal dir que la definició de veïnatge pot
+								variar, però en aquest cas definim com barris veïns aquells que
+								comparteixen part de la seva frontera. La ponderació d’aquestes dues
+								components del model BYM permet que les regions amb suficient
+								informació per estimar un risc acurat donen més pes a la component
+								heterogènia mentre que les regions amb una menor mortalitat, i que
+								per tant no poden donar un estimació tan precisa del risc, es
+								nodreixen de la informació que li proporcionen els barris veïns,
+								així s'eviten patrons geogràfics abruptes.</dd>
+							<dd>En el web es mostra per defecte l'increment del risc de mortalitat
+								en percentatge ([RR-1]*100) per un increment d'1ºC en la temperatura
+								màxima respecte a l’escenari de mínima mortalitat (temperatures per
+								sota del llindar de 28.63ºC). Per tant, aquells barris amb un
+								increment del risc positiu indiquen un excés de risc respecte la
+								mínima mortalitat, mentre que els valors negatius evidencien una
+								disminució del risc per a les temperatures més altes.</dd>
+						</dl>
+						</dl>
+						<dl style="margin-left: 15px;">
+							<dt>2.3 REPRESENTACIÓ GEOGRÀFICA</dt>
+							<dd>Per a cada grup de població es poden visualitzar tres mapes: risc de
+								mortalitat, diferències en la ciutat i mesures d’impacte.</dd>
+							<dt><small style="font-weight: 600; letter-spacing: 2px;">RISC DE
+									MORTALITAT</small></dt>
+							<dd>En aquest mapa es mostra l’augment percentual del risc de mortalitat
+								en el grup de població seleccionat per un increment d’1ºC de les
+								temperatures elevades a l'estiu. Per defecte, els barris amb una
+								probabilitat menor que un 97.5% de que l'augment percentual del risc
+								sigui positiu es consideren que tenen un risc no significatiu i es
+								mostren en gris.</dd>
+							<dd>Passant el punter per sobre dels barris en el mapa es mostra un
+								quadre d’informació amb el nom del barri, el districte al qual
+								pertany i l’augment percentual amb l’interval de credibilitat del
+								95%.</dd>
+							<dd>En els menú d'opcions avançades es poden canviar els valors de certs
+								paràmetres per customitzar la visualització del risc de mortalitat.
+								Aquests paràmetres són l’increment de les temperatures elevades per
+								al qual es calcula el risc, el llindar per al qual l’augment
+								percentual es considera no significatiu i si es mostren o no els
+								barris no significatius.</dd>
+
+							<dt><small style="font-weight: 600; letter-spacing: 2px;">PROBABILITAT
+									D'EXCÉS DE RISC</small></dt>
+							<dd>Per visualitzar quins barris tenen un major excés de risc de
+								mortalitat degut a les temperatures altes, en aquest mapa es mostra
+								la probabilitat a cada barri de que el risc de mortalitat estigui
+								per sobre del risc de mortalitat mitjà a tota la ciutat de
+								Barcelona.</dd>
+							<dd>Passant el punter per sobre dels barris en el mapa es mostra un
+								quadre d’informació amb el nom del barri, el districte al qual
+								pertany i el valor exacte de la probabilitat representada al mapa.
+							</dd>
+
+							<dt><small style="font-weight: 600; letter-spacing: 2px;">MESURES
+									D'IMPACTE</small></dt>
+							<dd>En el mapa es visualitza el nombre de morts anual atribuïbles a
+								temperatures elevades en el període 1987-2016 i la fracció
+								atribuïble que aquest nombre de morts representa sobre el total dels
+								morts estivals a cada barri. Per defecte, els barris amb una
+								probabilitat menor que un 97.5% de que la mesura d'impacte sigui
+								positiva es consideren que tenen un risc no significatiu i es
+								mostren en gris.</dd>
+							<dd>Passant el punter per sobre dels barris en el mapa es mostra un
+								quadre d’informació amb el nom del barri, el districte al qual
+								pertany i la mesura d’impacte amb l’interval de credibilitat del
+								95%.</dd>
+							<dd>En els menú d'opcions avançades es pot seleccionar quina mesura
+								d’impacte mostrar, seleccionar si es mostren o no els barris no
+								significatius i canviar el llindar per al qual es considera que la
+								mesura d’impacte es significativa.</dd>
+							<dd>A més, en tots aquests mapes es pot fer clic sobre qualsevol dels
+								barris per mostrar un informe del barri, que mostra els valors per
+								als indicadors comentats en la taula anterior i alguna gràfica més.
+							</dd>
+							<dd>Es mostra un gràfic on la línia negra representa per a cada
+								temperatura (màxima) el corresponent increment percentual del risc
+								de mortalitat respecte la mínima mortalitat (considerada als 28.63ºC
+								o menys). Amb una línia vermella es mostra l’interval de
+								credibilitat al 95% de l’increment percentual.</dd>
+							<dd>Es mostra una corba de la distribució de la diferència de
+								l’increment de mortalitat del barri respecte l’increment de
+								mortalitat mitjà a Barcelona ciutat, destacant en verd i marró la
+								part en la qual la diferència és negativa i positiva.</dd>
+							<dd>Per tant, un barri amb una distribució separada de la mitjana (línia
+								negra) cap a la dreta (predominantment marró) indica que aquell
+								barri té un risc major que la mitjana de Barcelona. Anàlogament, si
+								la distribució es separa de la mitjana cap a l’esquerra (essent
+								predominantment verda) voldrà dir que aquell barri té un risc
+								inferior a la mitjana de la ciutat.</dd>
+						</dl>
+						<br>
+						<h3 id="list-item-3">3. Indicadors urbans</h3>
+						<p>Aquest apartat està en fase de construcció i la idea es fer un recull
+							d'indicadors que puguin modificar l'efecte de la calor en la mortalitat.
+						</p>
+						<p>En aquest apartat s'ha fet un recull d'indicadors que podrien modificar
+							l'associació entre la calor i la mortalitat. Els indicadors s'han
+							obtingut del web InfoBarris de l'Agència de Salut Pública de Barcelona.
+						</p>
+						<br>
+						<h3 id="list-item-4">4. Referències</h3>
+						<ul>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[Hosseinzadehtalaei et
+									al. 2018]
+									Hosseinzadehtalaei, P., Tabari, H., Willems, P. (2018),
+									'Precipitation intensity-duration-frequency curves for central
+									Belgium with an ensemble of EURO-CORDEX simulations, and
+									associated uncertainties', Atmospheric Research, 200, 1-12</a>
+							</li>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[Hosseinzadehtalaei et
+									al. 2017]
+									Hosseinzadehtalaei, P., Tabari, H., Willems, P. (2017),
+									'Uncertainty assessment for climate change impact on intense
+									precipitation: How many model runs do we need?', International
+									Journal of Climatology, 37(S1), 1105-1117</a></li>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[García-Díez
+									et al. 2016] García-Díez, M., Lauwaet, D., Hooyberghs, H.,
+									Ballester, J., De Ridder, K., Rodó, X. (2016). Advantages of
+									using a fast urban boundary layer model as compared to a full
+									mesoscale model to simulate the urban heat island of Barcelona.
+									Geoscientific Model Development 9 , 4439-50.</a></li>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[Gilabert et
+									al. 2016] Gilabert, J., Tardà, A., Llasat, M., Corbera, J.
+									(2016). Assessment of local climate zones over metropolitan area
+									of Barcelona and added value of Urban Atlas, Corine Land Cover
+									and Copernicus Layers under Inspire specifications. INSPIRE
+									Conference 2016, Barcelona 10.13140/Rg.2.2.22495.25764.</a></li>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[Willems P.,
+									and M. Vrac, 2011] Statistical precipitation downscaling for
+									small-scale hydrological impact investigations of climate
+									change. Journal of Hydrology, 402, 193-205</a></li>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[Janes et al.
+									2005] Janes, H., Sheppard, L., & Lumley, T. (2005). Overlap bias
+									in the case‐crossover design, with application to air pollution
+									exposures. Statistics in medicine, 24(2), 285-300.</a></li>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[Bennett et
+									al. 2014] Bennett, J. E., Blangiardo, M., Fecht, D., Elliott,
+									P., & Ezzati, M. (2014). Vulnerability to the mortality effects
+									of warm temperature in the districts of England and Wales.
+									Nature Climate Change, 4(4), 269-273.</a></li>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[Diaz-Jimenez
+									et al. 2015] Diaz-Jimenez, J., Carmona-Alferez, R., &
+									Linares-Gil, C. (2015). Temperaturas umbrales de disparo de la
+									mortalidad atribuible al calor en España en el periodo
+									2000-2009.</a></li>
+							<li style="margin-bottom: 5px;"><a href="" target="_blank">[Besag, York,
+									& Mollié 1991] Besag, J., York, J., & Mollié, A. (1991).
+									Bayesian image restoration, with two applications in spatial
+									statistics. Annals of the institute of statistical mathematics,
+									43(1), 1-20.</a></li>
+						</ul>
+						<br>
+						<h3 id="list-item-5">5. Taules i gràfiques</h3>
+						<p>Barris de la ciutat de Barcelona, districte al que pertanyen i
+							distribució de la mortalitat de la població segons sexe, edat i nivell
+							d’estudis. Barcelona, 1987-2016.</p>
+						<div class="table-responsive">
+							<table class="table table-hover table-primary"
+								style="background-color: rgba(0,88,147,0.10);">
+								<thead class="bg-primary text-white" style="background-color: #277bb2!important;">
+									<tr>
+										<th scope="col"></th>
+										<th scope="col"></th>
+										<th scope="col"></th>
+										<th scope="col" colspan="7" style="text-align: center;">
+											Defuncions per grups de població</th>
+									</tr>
+									<tr>
+										<th scope="row"></th>
+										<td scope="col">Barri</td>
+										<td scope="col">Districte</td>
+										<td scope="col">Total</td>
+										<td scope="col">Homes</td>
+										<td scope="col">Dones</td>
+										<td scope="col">Joves</td>
+										<td scope="col">Grans</td>
+										<td scope="col">Primària</td>
+										<td class="tg-svo0">Secundària</td>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<th scope="row">1</th>
+										<td class="tg-0pky">el Raval</td>
+										<td class="tg-0pky">Ciutat Vella</td>
+										<td class="tg-c3ow">4162</td>
+										<td class="tg-c3ow">2106</td>
+										<td class="tg-c3ow">2056</td>
+										<td class="tg-c3ow">940</td>
+										<td class="tg-c3ow">3222</td>
+										<td class="tg-c3ow">2855</td>
+										<td class="tg-c3ow">313</td>
+									</tr>
+									<tr>
+										<th scope="row">2</th>
+										<td class="tg-phtq">el Barri Gòtic</td>
+										<td class="tg-phtq">Ciutat Vella</td>
+										<td class="tg-svo0">1689</td>
+										<td class="tg-svo0">890</td>
+										<td class="tg-svo0">799</td>
+										<td class="tg-svo0">401</td>
+										<td class="tg-svo0">1288</td>
+										<td class="tg-svo0">1034</td>
+										<td class="tg-svo0">199</td>
+									</tr>
+									<tr>
+										<th scope="row">3</th>
+										<td class="tg-0pky">la Barceloneta</td>
+										<td class="tg-0pky">Ciutat Vella</td>
+										<td class="tg-c3ow">1815</td>
+										<td class="tg-c3ow">933</td>
+										<td class="tg-c3ow">882</td>
+										<td class="tg-c3ow">387</td>
+										<td class="tg-c3ow">1428</td>
+										<td class="tg-c3ow">1346</td>
+										<td class="tg-c3ow">93</td>
+									</tr>
+									<tr>
+										<th scope="row">4</th>
+										<td class="tg-phtq">Sant Pere, Santa Caterina i la Ribera
+										</td>
+										<td class="tg-phtq">Ciutat Vella</td>
+										<td class="tg-svo0">2269</td>
+										<td class="tg-svo0">1137</td>
+										<td class="tg-svo0">1132</td>
+										<td class="tg-svo0">436</td>
+										<td class="tg-svo0">1833</td>
+										<td class="tg-svo0">1476</td>
+										<td class="tg-svo0">240</td>
+									</tr>
+									<tr>
+										<th scope="row">5</th>
+										<td class="tg-0pky">el Fort Pienc</td>
+										<td class="tg-0pky">Eixample</td>
+										<td class="tg-c3ow">2611</td>
+										<td class="tg-c3ow">1172</td>
+										<td class="tg-c3ow">1439</td>
+										<td class="tg-c3ow">342</td>
+										<td class="tg-c3ow">2269</td>
+										<td class="tg-c3ow">1576</td>
+										<td class="tg-c3ow">544</td>
+									</tr>
+									<tr>
+										<th scope="row">6</th>
+										<td class="tg-phtq">la Sagrada Família</td>
+										<td class="tg-phtq">Eixample</td>
+										<td class="tg-svo0">4822</td>
+										<td class="tg-svo0">2270</td>
+										<td class="tg-svo0">2552</td>
+										<td class="tg-svo0">641</td>
+										<td class="tg-svo0">4181</td>
+										<td class="tg-svo0">3164</td>
+										<td class="tg-svo0">779</td>
+									</tr>
+									<tr>
+										<th scope="row">7</th>
+										<td class="tg-0pky">la Dreta de l'Eixample</td>
+										<td class="tg-0pky">Eixample</td>
+										<td class="tg-c3ow">5341</td>
+										<td class="tg-c3ow">2032</td>
+										<td class="tg-c3ow">3309</td>
+										<td class="tg-c3ow">513</td>
+										<td class="tg-c3ow">4828</td>
+										<td class="tg-c3ow">2755</td>
+										<td class="tg-c3ow">1470</td>
+									</tr>
+									<tr>
+										<td class="tg-phtq">8</td>
+										<td class="tg-phtq">l'Antiga Esquerra de l'Eixample</td>
+										<td class="tg-phtq">Eixample</td>
+										<td class="tg-svo0">4320</td>
+										<td class="tg-svo0">1942</td>
+										<td class="tg-svo0">2378</td>
+										<td class="tg-svo0">553</td>
+										<td class="tg-svo0">3767</td>
+										<td class="tg-svo0">2193</td>
+										<td class="tg-svo0">1241</td>
+									</tr>
+									<tr>
+										<th scope="row">9</th>
+										<td class="tg-0pky">la Nova Esquerra de l'Eixample</td>
+										<td class="tg-0pky">Eixample</td>
+										<td class="tg-c3ow">5014</td>
+										<td class="tg-c3ow">2385</td>
+										<td class="tg-c3ow">2629</td>
+										<td class="tg-c3ow">749</td>
+										<td class="tg-c3ow">4265</td>
+										<td class="tg-c3ow">2930</td>
+										<td class="tg-c3ow">1057</td>
+									</tr>
+									<tr>
+										<th scope="row">10</th>
+										<td class="tg-phtq">Sant Antoni</td>
+										<td class="tg-phtq">Eixample</td>
+										<td class="tg-svo0">3825</td>
+										<td class="tg-svo0">1840</td>
+										<td class="tg-svo0">1985</td>
+										<td class="tg-svo0">549</td>
+										<td class="tg-svo0">3276</td>
+										<td class="tg-svo0">2399</td>
+										<td class="tg-svo0">659</td>
+									</tr>
+									<tr>
+										<th scope="row">11</th>
+										<td class="tg-0pky">el Poble Sec</td>
+										<td class="tg-0pky">Sants-Montjuïc</td>
+										<td class="tg-c3ow">3573</td>
+										<td class="tg-c3ow">1739</td>
+										<td class="tg-c3ow">1834</td>
+										<td class="tg-c3ow">654</td>
+										<td class="tg-c3ow">2919</td>
+										<td class="tg-c3ow">2552</td>
+										<td class="tg-c3ow">291</td>
+									</tr>
+									<tr>
+										<th scope="row">12</th>
+										<td class="tg-phtq">la Marina del Prat Vermell</td>
+										<td class="tg-phtq">Sants-Montjuïc</td>
+										<td class="tg-svo0">331</td>
+										<td class="tg-svo0">169</td>
+										<td class="tg-svo0">162</td>
+										<td class="tg-svo0">92</td>
+										<td class="tg-svo0">239</td>
+										<td class="tg-svo0">208</td>
+										<td class="tg-svo0">6</td>
+									</tr>
+									<tr>
+										<th scope="row">13</th>
+										<td class="tg-0pky">la Marina de Port</td>
+										<td class="tg-0pky">Sants-Montjuïc</td>
+										<td class="tg-c3ow">1533</td>
+										<td class="tg-c3ow">849</td>
+										<td class="tg-c3ow">684</td>
+										<td class="tg-c3ow">386</td>
+										<td class="tg-c3ow">1147</td>
+										<td class="tg-c3ow">1201</td>
+										<td class="tg-c3ow">138</td>
+									</tr>
+									<tr>
+										<th scope="row">14</th>
+										<td class="tg-phtq">la Font de la Guatlla</td>
+										<td class="tg-phtq">Sants-Montjuïc</td>
+										<td class="tg-svo0">721</td>
+										<td class="tg-svo0">338</td>
+										<td class="tg-svo0">383</td>
+										<td class="tg-svo0">121</td>
+										<td class="tg-svo0">600</td>
+										<td class="tg-svo0">491</td>
+										<td class="tg-svo0">91</td>
+									</tr>
+									<tr>
+										<th scope="row">15</th>
+										<td class="tg-0pky">Hostafrancs</td>
+										<td class="tg-0pky">Sants-Montjuïc</td>
+										<td class="tg-c3ow">1349</td>
+										<td class="tg-c3ow">682</td>
+										<td class="tg-c3ow">667</td>
+										<td class="tg-c3ow">237</td>
+										<td class="tg-c3ow">1112</td>
+										<td class="tg-c3ow">931</td>
+										<td class="tg-c3ow">149</td>
+									</tr>
+									<tr>
+										<th scope="row">16</th>
+										<td class="tg-phtq">la Bordeta</td>
+										<td class="tg-phtq">Sants-Montjuïc</td>
+										<td class="tg-svo0">1210</td>
+										<td class="tg-svo0">628</td>
+										<td class="tg-svo0">582</td>
+										<td class="tg-svo0">236</td>
+										<td class="tg-svo0">974</td>
+										<td class="tg-svo0">873</td>
+										<td class="tg-svo0">125</td>
+									</tr>
+									<tr>
+										<th scope="row">17</th>
+										<td class="tg-0pky">Sants - Badal</td>
+										<td class="tg-0pky">Sants-Montjuïc</td>
+										<td class="tg-c3ow">1669</td>
+										<td class="tg-c3ow">889</td>
+										<td class="tg-c3ow">780</td>
+										<td class="tg-c3ow">339</td>
+										<td class="tg-c3ow">1330</td>
+										<td class="tg-c3ow">1199</td>
+										<td class="tg-c3ow">163</td>
+									</tr>
+									<tr>
+										<th scope="row">18</th>
+										<td class="tg-phtq">Sants</td>
+										<td class="tg-phtq">Sants-Montjuïc</td>
+										<td class="tg-svo0">3570</td>
+										<td class="tg-svo0">1711</td>
+										<td class="tg-svo0">1859</td>
+										<td class="tg-svo0">568</td>
+										<td class="tg-svo0">3002</td>
+										<td class="tg-svo0">2377</td>
+										<td class="tg-svo0">441</td>
+									</tr>
+									<tr>
+										<th scope="row">19</th>
+										<td class="tg-0pky">les Corts</td>
+										<td class="tg-0pky">Les Corts</td>
+										<td class="tg-c3ow">3183</td>
+										<td class="tg-c3ow">1570</td>
+										<td class="tg-c3ow">1613</td>
+										<td class="tg-c3ow">567</td>
+										<td class="tg-c3ow">2616</td>
+										<td class="tg-c3ow">1843</td>
+										<td class="tg-c3ow">812</td>
+									</tr>
+									<tr>
+										<th scope="row">20</th>
+										<td class="tg-phtq">la Maternitat i Sant Ramon</td>
+										<td class="tg-phtq">Les Corts</td>
+										<td class="tg-svo0">1406</td>
+										<td class="tg-svo0">726</td>
+										<td class="tg-svo0">680</td>
+										<td class="tg-svo0">267</td>
+										<td class="tg-svo0">1139</td>
+										<td class="tg-svo0">834</td>
+										<td class="tg-svo0">321</td>
+									</tr>
+									<tr>
+										<th scope="row">21</th>
+										<td class="tg-0pky">Pedralbes</td>
+										<td class="tg-0pky">Les Corts</td>
+										<td class="tg-c3ow">740</td>
+										<td class="tg-c3ow">361</td>
+										<td class="tg-c3ow">379</td>
+										<td class="tg-c3ow">128</td>
+										<td class="tg-c3ow">612</td>
+										<td class="tg-c3ow">272</td>
+										<td class="tg-c3ow">337</td>
+									</tr>
+									<tr>
+										<th scope="row">22</th>
+										<td class="tg-phtq">Vallvidrera, el Tibidabo i les Planes
+										</td>
+										<td class="tg-phtq">Sarrià-Sant Gervasi</td>
+										<td class="tg-svo0">258</td>
+										<td class="tg-svo0">123</td>
+										<td class="tg-svo0">135</td>
+										<td class="tg-svo0">48</td>
+										<td class="tg-svo0">210</td>
+										<td class="tg-svo0">148</td>
+										<td class="tg-svo0">67</td>
+									</tr>
+									<tr>
+										<th scope="row">23</th>
+										<td class="tg-0pky">Sarrià</td>
+										<td class="tg-0pky">Sarrià-Sant Gervasi</td>
+										<td class="tg-c3ow">1787</td>
+										<td class="tg-c3ow">757</td>
+										<td class="tg-c3ow">1030</td>
+										<td class="tg-c3ow">232</td>
+										<td class="tg-c3ow">1555</td>
+										<td class="tg-c3ow">854</td>
+										<td class="tg-c3ow">618</td>
+									</tr>
+									<tr>
+										<th scope="row">24</th>
+										<td class="tg-phtq">les Tres Torres</td>
+										<td class="tg-phtq">Sarrià-Sant Gervasi</td>
+										<td class="tg-svo0">954</td>
+										<td class="tg-svo0">426</td>
+										<td class="tg-svo0">528</td>
+										<td class="tg-svo0">145</td>
+										<td class="tg-svo0">809</td>
+										<td class="tg-svo0">332</td>
+										<td class="tg-svo0">424</td>
+									</tr>
+									<tr>
+										<th scope="row">25</th>
+										<td class="tg-0pky">Sant Gervasi - la Bonanova</td>
+										<td class="tg-0pky">Sarrià-Sant Gervasi</td>
+										<td class="tg-c3ow">2221</td>
+										<td class="tg-c3ow">934</td>
+										<td class="tg-c3ow">1287</td>
+										<td class="tg-c3ow">269</td>
+										<td class="tg-c3ow">1952</td>
+										<td class="tg-c3ow">873</td>
+										<td class="tg-c3ow">847</td>
+									</tr>
+									<tr>
+										<th scope="row">26</th>
+										<td class="tg-phtq">Sant Gervasi - Galvany</td>
+										<td class="tg-phtq">Sarrià-Sant Gervasi</td>
+										<td class="tg-svo0">4044</td>
+										<td class="tg-svo0">1814</td>
+										<td class="tg-svo0">2230</td>
+										<td class="tg-svo0">528</td>
+										<td class="tg-svo0">3516</td>
+										<td class="tg-svo0">1540</td>
+										<td class="tg-svo0">1667</td>
+									</tr>
+									<tr>
+										<th scope="row">27</th>
+										<td class="tg-0pky">el Putxet i el Farró</td>
+										<td class="tg-0pky">Sarrià-Sant Gervasi</td>
+										<td class="tg-c3ow">2113</td>
+										<td class="tg-c3ow">977</td>
+										<td class="tg-c3ow">1136</td>
+										<td class="tg-c3ow">346</td>
+										<td class="tg-c3ow">1767</td>
+										<td class="tg-c3ow">971</td>
+										<td class="tg-c3ow">769</td>
+									</tr>
+									<tr>
+										<th scope="row">28</th>
+										<td class="tg-phtq">Vallcarca i els Penitents</td>
+										<td class="tg-phtq">Gràcia</td>
+										<td class="tg-svo0">1244</td>
+										<td class="tg-svo0">568</td>
+										<td class="tg-svo0">676</td>
+										<td class="tg-svo0">220</td>
+										<td class="tg-svo0">1024</td>
+										<td class="tg-svo0">739</td>
+										<td class="tg-svo0">295</td>
+									</tr>
+									<tr>
+										<th scope="row">29</th>
+										<td class="tg-0pky">el Coll</td>
+										<td class="tg-0pky">Gràcia</td>
+										<td class="tg-c3ow">489</td>
+										<td class="tg-c3ow">272</td>
+										<td class="tg-c3ow">217</td>
+										<td class="tg-c3ow">99</td>
+										<td class="tg-c3ow">390</td>
+										<td class="tg-c3ow">354</td>
+										<td class="tg-c3ow">51</td>
+									</tr>
+									<tr>
+										<th scope="row">30</th>
+										<td class="tg-phtq">la Salut</td>
+										<td class="tg-phtq">Gràcia</td>
+										<td class="tg-svo0">1116</td>
+										<td class="tg-svo0">495</td>
+										<td class="tg-svo0">621</td>
+										<td class="tg-svo0">202</td>
+										<td class="tg-svo0">914</td>
+										<td class="tg-svo0">645</td>
+										<td class="tg-svo0">278</td>
+									</tr>
+									<tr>
+										<th scope="row">31</th>
+										<td class="tg-0pky">la Vila de Gràcia</td>
+										<td class="tg-0pky">Gràcia</td>
+										<td class="tg-c3ow">5376</td>
+										<td class="tg-c3ow">2412</td>
+										<td class="tg-c3ow">2964</td>
+										<td class="tg-c3ow">695</td>
+										<td class="tg-c3ow">4681</td>
+										<td class="tg-c3ow">3385</td>
+										<td class="tg-c3ow">830</td>
+									</tr>
+									<tr>
+										<th scope="row">32</th>
+										<td class="tg-phtq">el Camp d'en Grassot i Gràcia Nova</td>
+										<td class="tg-phtq">Gràcia</td>
+										<td class="tg-svo0">2989</td>
+										<td class="tg-svo0">1430</td>
+										<td class="tg-svo0">1559</td>
+										<td class="tg-svo0">406</td>
+										<td class="tg-svo0">2583</td>
+										<td class="tg-svo0">1871</td>
+										<td class="tg-svo0">551</td>
+									</tr>
+									<tr>
+										<th scope="row">33</th>
+										<td class="tg-0pky">el Baix Guinardó</td>
+										<td class="tg-0pky">Horta-Guinardó</td>
+										<td class="tg-c3ow">2113</td>
+										<td class="tg-c3ow">1054</td>
+										<td class="tg-c3ow">1059</td>
+										<td class="tg-c3ow">321</td>
+										<td class="tg-c3ow">1792</td>
+										<td class="tg-c3ow">1453</td>
+										<td class="tg-c3ow">329</td>
+									</tr>
+									<tr>
+										<th scope="row">34</th>
+										<td class="tg-phtq">Can Baró</td>
+										<td class="tg-phtq">Horta-Guinardó</td>
+										<td class="tg-svo0">741</td>
+										<td class="tg-svo0">374</td>
+										<td class="tg-svo0">367</td>
+										<td class="tg-svo0">127</td>
+										<td class="tg-svo0">614</td>
+										<td class="tg-svo0">511</td>
+										<td class="tg-svo0">91</td>
+									</tr>
+									<tr>
+										<th scope="row">35</th>
+										<td class="tg-0pky">el Guinardó</td>
+										<td class="tg-0pky">Horta-Guinardó</td>
+										<td class="tg-c3ow">2856</td>
+										<td class="tg-c3ow">1457</td>
+										<td class="tg-c3ow">1399</td>
+										<td class="tg-c3ow">488</td>
+										<td class="tg-c3ow">2368</td>
+										<td class="tg-c3ow">1926</td>
+										<td class="tg-c3ow">454</td>
+									</tr>
+									<tr>
+										<th scope="row">36</th>
+										<td class="tg-phtq">la Font d'en Fargues</td>
+										<td class="tg-phtq">Horta-Guinardó</td>
+										<td class="tg-svo0">756</td>
+										<td class="tg-svo0">340</td>
+										<td class="tg-svo0">416</td>
+										<td class="tg-svo0">111</td>
+										<td class="tg-svo0">645</td>
+										<td class="tg-svo0">532</td>
+										<td class="tg-svo0">116</td>
+									</tr>
+									<tr>
+										<th scope="row">37</th>
+										<td class="tg-0pky">el Carmel</td>
+										<td class="tg-0pky">Horta-Guinardó</td>
+										<td class="tg-c3ow">2135</td>
+										<td class="tg-c3ow">1218</td>
+										<td class="tg-c3ow">917</td>
+										<td class="tg-c3ow">530</td>
+										<td class="tg-c3ow">1605</td>
+										<td class="tg-c3ow">1659</td>
+										<td class="tg-c3ow">107</td>
+									</tr>
+									<tr>
+										<th scope="row">38</th>
+										<td class="tg-phtq">la Teixonera</td>
+										<td class="tg-phtq">Horta-Guinardó</td>
+										<td class="tg-svo0">777</td>
+										<td class="tg-svo0">421</td>
+										<td class="tg-svo0">356</td>
+										<td class="tg-svo0">173</td>
+										<td class="tg-svo0">604</td>
+										<td class="tg-svo0">612</td>
+										<td class="tg-svo0">38</td>
+									</tr>
+									<tr>
+										<th scope="row">39</th>
+										<td class="tg-0pky">Sant Genís dels Agudells</td>
+										<td class="tg-0pky">Horta-Guinardó</td>
+										<td class="tg-c3ow">575</td>
+										<td class="tg-c3ow">298</td>
+										<td class="tg-c3ow">277</td>
+										<td class="tg-c3ow">102</td>
+										<td class="tg-c3ow">473</td>
+										<td class="tg-c3ow">412</td>
+										<td class="tg-c3ow">64</td>
+									</tr>
+									<tr>
+										<th scope="row">40</th>
+										<td class="tg-phtq">Montbau</td>
+										<td class="tg-phtq">Horta-Guinardó</td>
+										<td class="tg-svo0">901</td>
+										<td class="tg-svo0">393</td>
+										<td class="tg-svo0">508</td>
+										<td class="tg-svo0">103</td>
+										<td class="tg-svo0">798</td>
+										<td class="tg-svo0">675</td>
+										<td class="tg-svo0">89</td>
+									</tr>
+									<tr>
+										<th scope="row">41</th>
+										<td class="tg-0pky">la Vall d'Hebron</td>
+										<td class="tg-0pky">Horta-Guinardó</td>
+										<td class="tg-c3ow">334</td>
+										<td class="tg-c3ow">176</td>
+										<td class="tg-c3ow">158</td>
+										<td class="tg-c3ow">69</td>
+										<td class="tg-c3ow">265</td>
+										<td class="tg-c3ow">237</td>
+										<td class="tg-c3ow">60</td>
+									</tr>
+									<tr>
+										<th scope="row">42</th>
+										<td class="tg-phtq">la Clota</td>
+										<td class="tg-phtq">Horta-Guinardó</td>
+										<td class="tg-svo0">62</td>
+										<td class="tg-svo0">41</td>
+										<td class="tg-svo0">21</td>
+										<td class="tg-svo0">9</td>
+										<td class="tg-svo0">53</td>
+										<td class="tg-svo0">39</td>
+										<td class="tg-svo0">11</td>
+									</tr>
+									<tr>
+										<th scope="row">43</th>
+										<td class="tg-0pky">Horta</td>
+										<td class="tg-0pky">Horta-Guinardó</td>
+										<td class="tg-c3ow">2305</td>
+										<td class="tg-c3ow">1094</td>
+										<td class="tg-c3ow">1211</td>
+										<td class="tg-c3ow">369</td>
+										<td class="tg-c3ow">1936</td>
+										<td class="tg-c3ow">1618</td>
+										<td class="tg-c3ow">255</td>
+									</tr>
+									<tr>
+										<th scope="row">44</th>
+										<td class="tg-phtq">Vilapicina i la Torre Llobeta</td>
+										<td class="tg-phtq">Nou Barris</td>
+										<td class="tg-svo0">1988</td>
+										<td class="tg-svo0">1013</td>
+										<td class="tg-svo0">975</td>
+										<td class="tg-svo0">307</td>
+										<td class="tg-svo0">1681</td>
+										<td class="tg-svo0">1440</td>
+										<td class="tg-svo0">224</td>
+									</tr>
+									<tr>
+										<th scope="row">45</th>
+										<td class="tg-0pky">Porta</td>
+										<td class="tg-0pky">Nou Barris</td>
+										<td class="tg-c3ow">1787</td>
+										<td class="tg-c3ow">955</td>
+										<td class="tg-c3ow">832</td>
+										<td class="tg-c3ow">353</td>
+										<td class="tg-c3ow">1434</td>
+										<td class="tg-c3ow">1365</td>
+										<td class="tg-c3ow">148</td>
+									</tr>
+									<tr>
+										<th scope="row">46</th>
+										<td class="tg-phtq">el Turó de la Peira</td>
+										<td class="tg-phtq">Nou Barris</td>
+										<td class="tg-svo0">1344</td>
+										<td class="tg-svo0">713</td>
+										<td class="tg-svo0">631</td>
+										<td class="tg-svo0">181</td>
+										<td class="tg-svo0">1163</td>
+										<td class="tg-svo0">1022</td>
+										<td class="tg-svo0">99</td>
+									</tr>
+									<tr>
+										<th scope="row">47</th>
+										<td class="tg-0pky">Can Peguera</td>
+										<td class="tg-0pky">Nou Barris</td>
+										<td class="tg-c3ow">260</td>
+										<td class="tg-c3ow">132</td>
+										<td class="tg-c3ow">128</td>
+										<td class="tg-c3ow">45</td>
+										<td class="tg-c3ow">215</td>
+										<td class="tg-c3ow">199</td>
+										<td class="tg-c3ow">16</td>
+									</tr>
+									<tr>
+										<th scope="row">48</th>
+										<td class="tg-phtq">la Guineueta</td>
+										<td class="tg-phtq">Nou Barris</td>
+										<td class="tg-svo0">1219</td>
+										<td class="tg-svo0">645</td>
+										<td class="tg-svo0">574</td>
+										<td class="tg-svo0">216</td>
+										<td class="tg-svo0">1003</td>
+										<td class="tg-svo0">910</td>
+										<td class="tg-svo0">120</td>
+									</tr>
+									<tr>
+										<th scope="row">49</th>
+										<td class="tg-0pky">Canyelles</td>
+										<td class="tg-0pky">Nou Barris</td>
+										<td class="tg-c3ow">464</td>
+										<td class="tg-c3ow">259</td>
+										<td class="tg-c3ow">205</td>
+										<td class="tg-c3ow">135</td>
+										<td class="tg-c3ow">329</td>
+										<td class="tg-c3ow">375</td>
+										<td class="tg-c3ow">25</td>
+									</tr>
+									<tr>
+										<th scope="row">50</th>
+										<td class="tg-phtq">les Roquetes</td>
+										<td class="tg-phtq">Nou Barris</td>
+										<td class="tg-svo0">989</td>
+										<td class="tg-svo0">592</td>
+										<td class="tg-svo0">397</td>
+										<td class="tg-svo0">252</td>
+										<td class="tg-svo0">737</td>
+										<td class="tg-svo0">781</td>
+										<td class="tg-svo0">30</td>
+									</tr>
+									<tr>
+										<th scope="row">51</th>
+										<td class="tg-0pky">Verdun</td>
+										<td class="tg-0pky">Nou Barris</td>
+										<td class="tg-c3ow">999</td>
+										<td class="tg-c3ow">538</td>
+										<td class="tg-c3ow">461</td>
+										<td class="tg-c3ow">226</td>
+										<td class="tg-c3ow">773</td>
+										<td class="tg-c3ow">805</td>
+										<td class="tg-c3ow">36</td>
+									</tr>
+									<tr>
+										<th scope="row">52</th>
+										<td class="tg-phtq">la Prosperitat</td>
+										<td class="tg-phtq">Nou Barris</td>
+										<td class="tg-svo0">1787</td>
+										<td class="tg-svo0">1003</td>
+										<td class="tg-svo0">784</td>
+										<td class="tg-svo0">370</td>
+										<td class="tg-svo0">1417</td>
+										<td class="tg-svo0">1402</td>
+										<td class="tg-svo0">76</td>
+									</tr>
+									<tr>
+										<th scope="row">53</th>
+										<td class="tg-0pky">la Trinitat Nova</td>
+										<td class="tg-0pky">Nou Barris</td>
+										<td class="tg-c3ow">924</td>
+										<td class="tg-c3ow">468</td>
+										<td class="tg-c3ow">456</td>
+										<td class="tg-c3ow">174</td>
+										<td class="tg-c3ow">750</td>
+										<td class="tg-c3ow">720</td>
+										<td class="tg-c3ow">20</td>
+									</tr>
+									<tr>
+										<th scope="row">54</th>
+										<td class="tg-phtq">Torre Baró</td>
+										<td class="tg-phtq">Nou Barris</td>
+										<td class="tg-svo0">195</td>
+										<td class="tg-svo0">124</td>
+										<td class="tg-svo0">71</td>
+										<td class="tg-svo0">77</td>
+										<td class="tg-svo0">118</td>
+										<td class="tg-svo0">150</td>
+										<td class="tg-svo0">6</td>
+									</tr>
+									<tr>
+										<th scope="row">55</th>
+										<td class="tg-0pky">Ciutat Meridiana</td>
+										<td class="tg-0pky">Nou Barris</td>
+										<td class="tg-c3ow">548</td>
+										<td class="tg-c3ow">330</td>
+										<td class="tg-c3ow">218</td>
+										<td class="tg-c3ow">173</td>
+										<td class="tg-c3ow">375</td>
+										<td class="tg-c3ow">416</td>
+										<td class="tg-c3ow">15</td>
+									</tr>
+									<tr>
+										<th scope="row">56</th>
+										<td class="tg-phtq">Vallbona</td>
+										<td class="tg-phtq">Nou Barris</td>
+										<td class="tg-svo0">114</td>
+										<td class="tg-svo0">57</td>
+										<td class="tg-svo0">57</td>
+										<td class="tg-svo0">22</td>
+										<td class="tg-svo0">92</td>
+										<td class="tg-svo0">89</td>
+										<td class="tg-svo0">3</td>
+									</tr>
+									<tr>
+										<th scope="row">57</th>
+										<td class="tg-0pky">la Trinitat Vella</td>
+										<td class="tg-0pky">Sant Andreu</td>
+										<td class="tg-c3ow">496</td>
+										<td class="tg-c3ow">291</td>
+										<td class="tg-c3ow">205</td>
+										<td class="tg-c3ow">149</td>
+										<td class="tg-c3ow">347</td>
+										<td class="tg-c3ow">390</td>
+										<td class="tg-c3ow">16</td>
+									</tr>
+									<tr>
+										<th scope="row">58</th>
+										<td class="tg-phtq">Baró de Viver</td>
+										<td class="tg-phtq">Sant Andreu</td>
+										<td class="tg-svo0">174</td>
+										<td class="tg-svo0">99</td>
+										<td class="tg-svo0">75</td>
+										<td class="tg-svo0">38</td>
+										<td class="tg-svo0">136</td>
+										<td class="tg-svo0">150</td>
+										<td class="tg-svo0">9</td>
+									</tr>
+									<tr>
+										<th scope="row">59</th>
+										<td class="tg-0pky">el Bon Pastor</td>
+										<td class="tg-0pky">Sant Andreu</td>
+										<td class="tg-c3ow">740</td>
+										<td class="tg-c3ow">401</td>
+										<td class="tg-c3ow">339</td>
+										<td class="tg-c3ow">192</td>
+										<td class="tg-c3ow">548</td>
+										<td class="tg-c3ow">586</td>
+										<td class="tg-c3ow">26</td>
+									</tr>
+									<tr>
+										<th scope="row">60</th>
+										<td class="tg-phtq">Sant Andreu</td>
+										<td class="tg-phtq">Sant Andreu</td>
+										<td class="tg-svo0">3512</td>
+										<td class="tg-svo0">1715</td>
+										<td class="tg-svo0">1797</td>
+										<td class="tg-svo0">630</td>
+										<td class="tg-svo0">2882</td>
+										<td class="tg-svo0">2548</td>
+										<td class="tg-svo0">378</td>
+									</tr>
+									<tr>
+										<th scope="row">61</th>
+										<td class="tg-0pky">la Sagrera</td>
+										<td class="tg-0pky">Sant Andreu</td>
+										<td class="tg-c3ow">1801</td>
+										<td class="tg-c3ow">954</td>
+										<td class="tg-c3ow">847</td>
+										<td class="tg-c3ow">351</td>
+										<td class="tg-c3ow">1450</td>
+										<td class="tg-c3ow">1299</td>
+										<td class="tg-c3ow">222</td>
+									</tr>
+									<tr>
+										<th scope="row">62</th>
+										<td class="tg-phtq">el Congrés i els Indians</td>
+										<td class="tg-phtq">Sant Andreu</td>
+										<td class="tg-svo0">1394</td>
+										<td class="tg-svo0">711</td>
+										<td class="tg-svo0">683</td>
+										<td class="tg-svo0">179</td>
+										<td class="tg-svo0">1215</td>
+										<td class="tg-svo0">979</td>
+										<td class="tg-svo0">192</td>
+									</tr>
+									<tr>
+										<th scope="row">63</th>
+										<td class="tg-0pky">Navas</td>
+										<td class="tg-0pky">Sant Andreu</td>
+										<td class="tg-c3ow">1567</td>
+										<td class="tg-c3ow">801</td>
+										<td class="tg-c3ow">766</td>
+										<td class="tg-c3ow">286</td>
+										<td class="tg-c3ow">1281</td>
+										<td class="tg-c3ow">1051</td>
+										<td class="tg-c3ow">240</td>
+									</tr>
+									<tr>
+										<th scope="row">64</th>
+										<td class="tg-phtq">el Camp de l'Arpa del Clot</td>
+										<td class="tg-phtq">Sant Martí</td>
+										<td class="tg-svo0">3032</td>
+										<td class="tg-svo0">1455</td>
+										<td class="tg-svo0">1577</td>
+										<td class="tg-svo0">479</td>
+										<td class="tg-svo0">2553</td>
+										<td class="tg-svo0">2085</td>
+										<td class="tg-svo0">388</td>
+									</tr>
+									<tr>
+										<th scope="row">65</th>
+										<td class="tg-0pky">el Clot</td>
+										<td class="tg-0pky">Sant Martí</td>
+										<td class="tg-c3ow">1661</td>
+										<td class="tg-c3ow">855</td>
+										<td class="tg-c3ow">806</td>
+										<td class="tg-c3ow">307</td>
+										<td class="tg-c3ow">1354</td>
+										<td class="tg-c3ow">1179</td>
+										<td class="tg-c3ow">200</td>
+									</tr>
+									<tr>
+										<th scope="row">66</th>
+										<td class="tg-phtq">el Parc i la Llacuna del Poblenou</td>
+										<td class="tg-phtq">Sant Martí</td>
+										<td class="tg-svo0">992</td>
+										<td class="tg-svo0">493</td>
+										<td class="tg-svo0">499</td>
+										<td class="tg-svo0">177</td>
+										<td class="tg-svo0">815</td>
+										<td class="tg-svo0">680</td>
+										<td class="tg-svo0">142</td>
+									</tr>
+									<tr>
+										<th scope="row">67</th>
+										<td class="tg-0pky">la Vila Olímpica del Poblenou</td>
+										<td class="tg-0pky">Sant Martí</td>
+										<td class="tg-c3ow">238</td>
+										<td class="tg-c3ow">117</td>
+										<td class="tg-c3ow">121</td>
+										<td class="tg-c3ow">74</td>
+										<td class="tg-c3ow">164</td>
+										<td class="tg-c3ow">136</td>
+										<td class="tg-c3ow">64</td>
+									</tr>
+									<tr>
+										<th scope="row">68</th>
+										<td class="tg-phtq">el Poblenou</td>
+										<td class="tg-phtq">Sant Martí</td>
+										<td class="tg-svo0">2480</td>
+										<td class="tg-svo0">1218</td>
+										<td class="tg-svo0">1262</td>
+										<td class="tg-svo0">392</td>
+										<td class="tg-svo0">2088</td>
+										<td class="tg-svo0">1791</td>
+										<td class="tg-svo0">197</td>
+									</tr>
+									<tr>
+										<th scope="row">69</th>
+										<td class="tg-0pky">Diagonal Mar i el Front Marítim del
+											Poblenou</td>
+										<td class="tg-0pky">Sant Martí</td>
+										<td class="tg-c3ow">425</td>
+										<td class="tg-c3ow">222</td>
+										<td class="tg-c3ow">203</td>
+										<td class="tg-c3ow">92</td>
+										<td class="tg-c3ow">333</td>
+										<td class="tg-c3ow">331</td>
+										<td class="tg-c3ow">43</td>
+									</tr>
+									<tr>
+										<th scope="row">70</th>
+										<td class="tg-phtq">el Besòs i el Maresme</td>
+										<td class="tg-phtq">Sant Martí</td>
+										<td class="tg-svo0">1648</td>
+										<td class="tg-svo0">958</td>
+										<td class="tg-svo0">690</td>
+										<td class="tg-svo0">421</td>
+										<td class="tg-svo0">1227</td>
+										<td class="tg-svo0">1266</td>
+										<td class="tg-svo0">78</td>
+									</tr>
+									<tr>
+										<th scope="row">71</th>
+										<td class="tg-0pky">Provençals del Poblenou</td>
+										<td class="tg-0pky">Sant Martí</td>
+										<td class="tg-c3ow">1163</td>
+										<td class="tg-c3ow">615</td>
+										<td class="tg-c3ow">548</td>
+										<td class="tg-c3ow">240</td>
+										<td class="tg-c3ow">923</td>
+										<td class="tg-c3ow">871</td>
+										<td class="tg-c3ow">100</td>
+									</tr>
+									<tr>
+										<th scope="row">72</th>
+										<td class="tg-phtq">Sant Martí de Provençals</td>
+										<td class="tg-phtq">Sant Martí</td>
+										<td class="tg-svo0">2048</td>
+										<td class="tg-svo0">1087</td>
+										<td class="tg-svo0">961</td>
+										<td class="tg-svo0">404</td>
+										<td class="tg-svo0">1644</td>
+										<td class="tg-svo0">1510</td>
+										<td class="tg-svo0">212</td>
+									</tr>
+									<tr>
+										<th scope="row">73</th>
+										<td class="tg-0pky">la Verneda i la Pau</td>
+										<td class="tg-0pky">Sant Martí</td>
+										<td class="tg-c3ow">2085</td>
+										<td class="tg-c3ow">1146</td>
+										<td class="tg-c3ow">939</td>
+										<td class="tg-c3ow">420</td>
+										<td class="tg-c3ow">1665</td>
+										<td class="tg-c3ow">1666</td>
+										<td class="tg-c3ow">137</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
